@@ -12,7 +12,7 @@ fn run_fn(f: impl Fn(i32) -> i32) {
 }
 
 pub fn demo() {
-  /*----------------- FnOnce 可以有所有权转移，可执行一次 -----------------*/
+  /*----------------- FnOnce 有所有权转移，可执行一次 -----------------*/
   let source = String::from("hello");
   let once = |v| {
     let _temp = source;
@@ -20,7 +20,7 @@ pub fn demo() {
   };
   run_once(once);
 
-  /*----------------- FnMut 无所有权转移，可执行多次 -----------------*/
+  /*----------------- FnMut 有写指针 -----------------*/
   let mut value = String::from("js");
   let mutable = |v| {
     let temp = &mut value;
