@@ -12,7 +12,7 @@ pub fn demo() {
     println!("{item}");
   });
   
-  /*----------------- 回调函数 -----------------*/
+  /*----------------- 回调型闭包 -----------------*/
   fn run(mut f: impl FnMut()) {
     f();
   }
@@ -24,7 +24,7 @@ pub fn demo() {
   // fn hof<T: FnMut()>() -> T {
   fn hof() -> impl FnMut() {
     let mut a = String::from("f");
-    // 要在声明的作用域外调用
+    // 闭包要在声明的作用域外调用
     return move || {
       a.push('o');
       println!("{a}");
@@ -46,7 +46,11 @@ pub fn demo() {
   fn big(f: impl for<'a> Fn(&'a i32, &'a i32) -> &'a i32) {
     let v1 = 1;
     let v2 = 2;
-    println!("较大的值是：{}", f(&v1, &v2));
+    let _foo = f(&v1, &v2);
+    {
+      let v3 = 3;
+      let _bar = f(&v2, &v3);
+    }
   }
   big(|a, b| if *a > *b { a } else { b });
 }

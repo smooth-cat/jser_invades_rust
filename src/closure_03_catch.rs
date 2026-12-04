@@ -51,12 +51,6 @@ pub fn catch_move() {
   once();
 
   /*----------------- 即使代码用指针，也按值捕获 -----------------*/
-  let b = String::from("b");
-  let read = move || {
-    let _temp = &b;
-  };
-  read();
-
   let mut c = 10; 
   let read_num = move || {
     let c_ptr = &c;  
